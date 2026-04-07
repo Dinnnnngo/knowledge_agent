@@ -53,18 +53,37 @@ def main():
         print("length:", len(doc.page_content))
         print("content preview:", doc.page_content[:300])
 
+    return_context = True
+    return_sources = False
+
     qa_result = answer_question(
         retrieved_docs,
         question,
-        return_context=True,
+        return_context = return_context,
+        return_sources = return_sources,
     )
 
-    context = qa_result["context"]
-    answer = qa_result["answer"]
+    if isinstance(qa_result, str):
+        answer = qa_result
+        context = None
+        sources = None
+    else:
+        answer = qa_result["answer"]
+        context = qa_result.get("context")
+        sources = qa_result.get("sources")
 
-    print("\n=== QA 上下文 ===")
-    print("context 长度:", len(context))
-    print("context 预览:", context[:500])
+    if return_sources:
+        print("\n=== 来源摘要 ===")
+        for item in sources:
+            print(f"\n--- 来源 {item['index']} ---")
+            print("source:", item["source"])
+            print("page:", item["page"])
+            print("preview:", item["preview"])
+
+    if return_context:
+        print("\n=== QA 上下文 ===")
+        print("context 长度:", len(context))
+        print("context 预览:", context[:500])
 
     print("\n=== 最终回答 ===")
     print(answer)

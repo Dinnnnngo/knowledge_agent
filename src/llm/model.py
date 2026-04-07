@@ -6,5 +6,5 @@ def get_chat_model(temperature: float = 0.2):
         model=OLLAMA_MODEL,
         base_url=OLLAMA_BASE_URL,
         temperature=temperature,
-        reasoning=False,
+        # reasoning=False,
     )
