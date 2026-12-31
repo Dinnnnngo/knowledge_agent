@@ -1,0 +1,9 @@
+**
+!requirements.txt
+!launch.py
+!workspace.py
+!src/
+!src/**
+src/**/__pycache__/
+src/**/*.pyc
+src/**/.env*

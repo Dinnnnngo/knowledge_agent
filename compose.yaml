@@ -1,0 +1,15 @@
+services:
+  knowledge:
+    build: .
+    ports:
+      - "127.0.0.1:8503:8503"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - workspace:/opt/knowledge/data
+    environment:
+      - DASHSCOPE_API_KEY
+      - ZHIPU_API_KEY
+    init: true
+volumes:
+  workspace:

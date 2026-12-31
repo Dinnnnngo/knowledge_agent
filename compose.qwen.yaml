@@ -1,0 +1,14 @@
+# 只向应用提供百炼这一项，替换基础文件里的两个环境变量。
+services:
+  knowledge:
+    environment: !override
+      KA_QWEN_CONFIG: /run/secrets/qwen_config
+      KA_QWEN_WARMUP: "1"
+    secrets:
+      - source: qwen_config
+        uid: "10001"
+        gid: "10001"
+        mode: 0400
+secrets:
+  qwen_config:
+    environment: KA_QWEN_SECRET

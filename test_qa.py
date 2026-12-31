@@ -1,3 +1,4 @@
+# 历史诊断脚本。单文档问答。依次读加载切分、建库与 Retriever、answer_question 的可选返回字段。
 from src.ingest.loader import load_document
 from src.rag.splitter import split_documents
 from src.rag.vectorstore import build_vectorstore
@@ -5,7 +6,9 @@ from src.rag.retriever import get_retriever
 from src.chains.qa import answer_question
 
 
+# 直接运行时把固定问题、参数、证据和回答输出到终端，便于区分检索偏差与生成偏差。
 def main():
+    # 固定样例路径依赖启动目录。此脚本会尝试写入另一个持久化目录，不适合作为只读查库命令。
     file_path = "data/docs/test.txt"
     question = "Uzi在哪个比赛中使用韦鲁斯取得五杀？"
     chunk_size = 500
@@ -35,12 +38,14 @@ def main():
     print("第一个 chunk 长度:", len(split_docs[0].page_content))
     print("第一个 chunk 预览:", split_docs[0].page_content[:200])
 
+    # 历史目录已存在且 reset=True 时会触发 FileExistsError。网页查询走 library.search 复用活动版本。
     vectordb = build_vectorstore(
         split_docs,
         persist_directory=persist_directory,
         reset=reset_db,
     )
     retriever = get_retriever(vectordb, k=top_k)
+    # 这里直接使用向量检索器。V3 的关键词召回、名次融合与重排由 library.search 组织，不能用本例衡量。
     retrieved_docs = retriever.invoke(question)
 
     print("\n=== 检索结果概览 ===")
@@ -56,6 +61,7 @@ def main():
     return_context = True
     return_sources = False
 
+    # 先记录候选，再把同一批文档交给生成链。若原文就不在候选中，优先检查检索而非生成提示。
     qa_result = answer_question(
         retrieved_docs,
         question,
@@ -63,6 +69,7 @@ def main():
         return_sources = return_sources,
     )
 
+    # 两个返回开关全关时拿到字符串。此例打开 context，因此按字典读取；get 允许 sources 缺失。
     if isinstance(qa_result, str):
         answer = qa_result
         context = None

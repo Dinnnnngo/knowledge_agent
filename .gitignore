@@ -16,3 +16,18 @@ data/chroma_db_test_qa/
 
 .DS_Store
 Thumbs.db
+data/chroma_db_app/
+
+.runtime/
+data/
+*.sqlite*
+
+reports/
+archive_v2/
+*.log
+*.db
+*.key
+*.pem
+*.bak
+*.zip
+.streamlit/secrets.toml

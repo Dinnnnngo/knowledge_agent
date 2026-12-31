@@ -1,0 +1,146 @@
+/* 仅依赖 Streamlit 1.56 的控件标记和自定义 key，不使用生成的类名。 */
+.stApp {
+  --ka-bg:light-dark(#fff,#0e1117); --ka-fg:light-dark(#202f49,#fafafa); --ka-blue: #325bd5;
+  --ka-soft: color-mix(in srgb, #6085fa 11%, var(--ka-bg));
+  --ka-line: color-mix(in srgb, var(--ka-fg) 13%, transparent);
+  --ka-muted: color-mix(in srgb, var(--ka-fg) 68%, transparent);
+  --ka-accent: light-dark(#325bd5,#a0bdff);
+  font-family: Inter, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+}
+.stApp [data-testid="stHeader"] {height: 2.75rem; background: transparent; pointer-events:none}
+/* 滚动后第一排导航位于 Streamlit 的透明工具栏下。工具栏单独启用了鼠标事件，
+   因此只禁用 header 仍会挡住导航。保留菜单、停止按钮等实际控件的点击。 */
+.stApp [data-testid="stHeader"] [data-testid="stToolbar"] {pointer-events:none}
+.stApp [data-testid="stHeader"] :is(button,a,[role="button"]) {pointer-events:auto}
+.stApp [data-testid="stToolbar"] [data-testid="stAppDeployButton"] {display:none}
+.stMainBlockContainer, [data-testid="stBottomBlockContainer"] {
+  max-width: 1040px; padding-inline: clamp(24px,5vw,70px);
+}
+.stMainBlockContainer {padding-top: 2.3rem; padding-bottom: 2rem}
+[data-testid="stBottomBlockContainer"] {padding-top: .8rem; padding-bottom: 1.5rem}
+[data-testid="stSidebar"] {
+  background: color-mix(in srgb,#799be7 7%,var(--ka-bg));
+  border-right:1px solid var(--ka-line)
+}
+[data-testid="stSidebarUserContent"] {padding: .25rem .3rem 2rem}
+[data-testid="stSidebarHeader"] {height: 2.8rem; min-height:2.8rem}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:.78rem}
+.stApp [data-testid="stSidebar"] hr {margin:.45rem 0;border-color:var(--ka-line)}
+.stApp [data-testid="stSidebar"] h3 {font-size:1.03rem;margin:.6rem 0 0;padding:0}
+.ka-brand {display:flex;align-items:center;gap:9px;white-space:nowrap;margin-bottom:12px}
+.ka-brand strong {white-space:nowrap;font-size:21px; letter-spacing:.04em}
+.ka-brand span {font-size:12px; font-weight:550; color:var(--ka-muted)}
+.ka-brand i, [data-testid="stChatMessageAvatarAssistant"] {
+  background:linear-gradient(145deg,#558dfb,#3049c0);width:34px;height:34px;
+  border-radius:11px;position:relative;box-shadow:0 3px 6px #2340871c;
+}
+.ka-brand i:before,.ka-brand i:after,[data-testid="stChatMessageAvatarAssistant"]:before,
+[data-testid="stChatMessageAvatarAssistant"]:after {
+  content:""; position:absolute; width:8px; height:14px; top:10px; left:8px;
+  border-radius:2px 1px; background:white; transform:skewY(19deg)
+}
+.ka-brand i:after, [data-testid="stChatMessageAvatarAssistant"]:after {
+  left:18px; transform:skewY(-19deg);background:#c0e5ff
+}
+[data-testid="stChatMessageAvatarAssistant"] > * {display:none}
+.stApp button[kind="primary"] {background:var(--ka-blue);border-color:var(--ka-blue);color:white}
+.stApp button[kind="primary"]:hover {background:#2247c2}
+.stApp button[kind="primary"]:disabled {opacity:.48}
+.stApp button[kind="secondary"]:hover {color:var(--ka-accent);border-color:var(--ka-accent)}
+.stApp [data-testid="stCheckbox"] label:has(input:checked)>span:first-child {background-color:var(--ka-blue)}
+.stApp [data-testid="stFileUploaderDropzone"] {border:1px dashed #92a7cd; padding:.7rem; border-radius:12px}
+.stApp [data-testid="stFileUploaderDropzone"] small {font-size:12px}
+.stApp [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {font-size:13px;font-weight:550}
+.stApp [data-testid="stCheckbox"] [data-testid="stWidgetLabel"] p {font-size:12px;line-height:1.6;font-weight:400}
+.st-key-view [role="radiogroup"],:is(.st-key-mode,.st-key-policy_mode,.st-key-business_mode) [role="radiogroup"] {gap:6px;flex-wrap:wrap}
+:is(.st-key-view,.st-key-mode,.st-key-policy_mode,.st-key-business_mode) [role="radiogroup"] label {margin:0; padding:7px 14px;border-radius:10px; color:var(--ka-muted)}
+:is(.st-key-view,.st-key-mode,.st-key-policy_mode,.st-key-business_mode) [role="radiogroup"] label > div:first-child {position:absolute; opacity:0; width:1px}
+:is(.st-key-view,.st-key-mode,.st-key-policy_mode,.st-key-business_mode) [role="radiogroup"] label > div:last-child {padding:0}
+:is(.st-key-view,.st-key-mode,.st-key-policy_mode,.st-key-business_mode) [role="radiogroup"] label:hover {background:var(--ka-soft)}
+:is(.st-key-view,.st-key-mode,.st-key-policy_mode,.st-key-business_mode) label:has(input:focus-visible) {outline:2px solid var(--ka-accent)}
+.st-key-view [role="radiogroup"] {border-bottom:1px solid var(--ka-line);gap:28px}
+.st-key-view [role="radiogroup"] label {padding:6px 2px 14px;border-radius:0;border-bottom:3px solid transparent}
+.st-key-view [role="radiogroup"] label p {font-size:16px;font-weight:550}
+.st-key-view [role="radiogroup"] label:has(input:checked) {color:var(--ka-accent);border-bottom-color:var(--ka-accent)}
+:is(.st-key-mode,.st-key-policy_mode,.st-key-business_mode) [role="radiogroup"] label:has(input:checked) {background:var(--ka-soft);color:var(--ka-accent)}
+:is(.st-key-mode,.st-key-policy_mode,.st-key-business_mode) [role="radiogroup"] label:has(input:checked) p {font-weight:650}
+.ka-welcome {text-align:center; margin:clamp(1rem,7vh,5rem) auto .7rem}
+.ka-welcome img {width:200px;max-width:55%;display:block;margin:0 auto}
+.stApp .ka-welcome h1 {letter-spacing:.01em;font-size:clamp(23px,2.2vw,32px);font-weight:650;padding:12px 0;margin:0}
+.ka-welcome p {color:var(--ka-muted); font-size:15px;margin:0}
+.st-key-examples {max-width:710px;margin-inline:auto;gap:.75rem}
+.st-key-examples button {border:1px solid var(--ka-line);border-radius:14px;padding:.8rem 1rem;justify-content:flex-start}
+.st-key-examples button:hover {background:var(--ka-soft)}
+.st-key-section_title {gap:12px;padding-block:.6rem}
+.st-key-section_title h2 {font-size:1.55rem;padding:0;line-height:1.4;margin:0}
+.stMain [data-testid="stMetricValue"] {font-size:1.65rem}
+.stMain button[kind="primaryFormSubmit"] {background:var(--ka-blue);color:white;border-color:var(--ka-blue)}
+.stMain button[kind="primaryFormSubmit"]:hover {background:#2247c2}
+.stMain button[kind="pillsActive"] {background:var(--ka-soft);border-color:var(--ka-accent);color:var(--ka-accent)}
+.stMain [data-baseweb="input"]:focus-within {border-color:var(--ka-accent)}
+.stMain .st-key-section_title [data-testid="stCaptionContainer"] p {color:var(--ka-muted)}
+.stMain [data-testid="stForm"] {padding:1.2rem;border-color:var(--ka-line)}
+.stMain [data-testid="stForm"] button {min-height:2.55rem}
+.stMain hr {border-color:var(--ka-line);margin:.25rem 0}
+.st-key-examples button span[data-testid="stIconMaterial"] {color:var(--ka-accent)}
+/* 原生聊天控件保留角色、可访问性和纯文本展示。 */
+.stChatMessage:has([data-testid="stChatMessageAvatarUser"]) {
+  background:var(--ka-blue);color:white;align-self:flex-end;margin:12px 0 0 auto;
+  width:fit-content;max-width:80%;padding:.76rem 1.1rem;border-radius:18px 18px 4px 18px;
+}
+[data-testid="stChatMessageAvatarUser"] {display:none}
+.stChatMessage [data-testid="stText"] {overflow-wrap:anywhere; white-space:pre-wrap}
+.stChatMessage:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stText"] span {color:white;overflow-wrap:anywhere;line-height:1.65}
+.stChatMessage:has([data-testid="stChatMessageAvatarAssistant"]) {
+  padding:.45rem 0 .85rem; gap:14px;max-width:96%;background:transparent
+}
+.stChatMessage [data-testid="stVerticalBlock"] {gap:9px}
+.stChatMessage [data-testid="stMarkdownContainer"] p {line-height:1.85}
+.stChatMessage [data-testid="stCaptionContainer"] p {font-size:13px}
+.stApp :is(.stChatMessage,[data-testid="stSidebar"]) [data-testid="stCaptionContainer"] p {
+  color:light-dark(#52607a,#bdcbe1);opacity:1
+}
+.stChatMessage [data-testid="stExpander"] details {border:0}
+.stChatMessage [data-testid="stExpander"] summary {padding:.22rem .5rem; border-radius:8px; color:var(--ka-muted);width:fit-content}
+.stChatMessage [data-testid="stExpander"] summary p {font-size:13px;line-height:1.45}
+.stChatMessage [data-testid="stExpander"] details[open] {background:var(--ka-soft);padding:8px}
+.stApp [data-testid="stChatInput"] {border:1px solid var(--ka-line);border-radius:18px;box-shadow:0 4px 20px #17387810;background:var(--ka-bg);padding:6px}
+.stApp [data-testid="stChatInput"]:focus-within {border-color:var(--ka-accent)}
+.stApp [data-testid="stChatInput"] textarea {background:transparent}
+.stApp [data-testid="stChatInputSubmitButton"]:enabled {background:var(--ka-blue);color:white}
+@media (max-width:760px) {
+  .stMainBlockContainer,[data-testid="stBottomBlockContainer"] {padding-inline:16px}
+  .stMainBlockContainer {padding-top:3.2rem}
+  .st-key-view [role="radiogroup"] {gap:17px}
+  :is(.st-key-mode,.st-key-policy_mode,.st-key-business_mode) [role="radiogroup"] {gap:2px}
+  :is(.st-key-mode,.st-key-policy_mode,.st-key-business_mode) [role="radiogroup"] label {padding:6px}
+  :is(.st-key-mode,.st-key-policy_mode,.st-key-business_mode) [role="radiogroup"] label p {font-size:13px}
+  .ka-welcome {margin-top:4vh}
+  .stChatMessage:has([data-testid="stChatMessageAvatarUser"]) {max-width:90%}
+}
+
+.stApp [data-testid="stChatInput"] > div, .stApp [data-testid="stChatInput"] [data-baseweb] {background:transparent;border-color:transparent}
+.stApp [data-testid="stFileUploaderDropzone"] button p {font-size:0}
+.stApp [data-testid="stFileUploaderDropzone"] button p:after {content:"选择文件";font-size:14px}
+.stApp [data-testid="stSidebar"] [data-baseweb="select"]>div {border-color:var(--ka-line)}
+.st-key-view {width:100%}
+/* Streamlit 在导航外包了一层与导航等高的布局容器。吸顶必须作用于这层，才能在整页范围内滚动。 */
+.stMainBlockContainer [data-testid="stLayoutWrapper"]:has(> .st-key-navigation) {
+  position:sticky;top:0;z-index:8;background:var(--ka-bg);box-shadow:0 7px 7px -9px #28355844;
+}
+.st-key-navigation {padding-block:6px}
+.st-key-view [data-testid="stRadio"] {width:100%}
+/* 主区随侧栏宽度变化。收窄时分成两排各三个入口，避免最后一个标签单独换行。 */
+.st-key-view {container-type:inline-size}
+@container (max-width:620px) {
+  .st-key-view [role="radiogroup"] {display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:100%}
+  .st-key-view [role="radiogroup"] label {justify-content:center;padding:6px 0}
+  .st-key-view [role="radiogroup"] label p {font-size:14px}
+}
+.stApp [data-testid="stFileUploaderDropzoneInstructions"] span {font-size:0}
+.stApp [data-testid="stFileUploaderDropzoneInstructions"] span:after {content:"PDF / TXT / MD　单份 ≤ 10 MiB";font-size:12px}
+.stApp [data-testid="stFileUploaderDropzoneInstructions"] {color:var(--ka-muted)}
+@media(max-width:760px) {
+  .stMainBlockContainer [data-testid="stLayoutWrapper"]:has(> .st-key-navigation) {top:2.7rem}
+  .st-key-navigation:before {content:"";position:absolute;inset:-2.7rem 0 auto;height:2.7rem;background:var(--ka-bg);pointer-events:none}
+}
